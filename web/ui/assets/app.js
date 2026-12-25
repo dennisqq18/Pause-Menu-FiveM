@@ -1142,7 +1142,7 @@ function g1() {
     "aria-hidden": true,
     children: [
       p.jsx("img", {
-        src: "./" + (boot.artwork?.settingsLogo || "assets/rumble-emblem.svg"),
+        src: "./" + (boot.artwork?.settingsLogo || "assets/rumble-studios-logo.png"),
         alt: "",
         loading: "eager",
         decoding: "async",

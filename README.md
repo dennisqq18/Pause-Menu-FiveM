@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="web/ui/assets/rumble-emblem.svg" alt="Rumble Pause Menu" width="112" />
+  <img src="web/ui/assets/rumble-studios-logo.png" alt="Rumble Pause Menu" width="112" />
   <h1>RUMBLE PAUSE MENU</h1>
   <p><strong>A polished, feature-rich pause menu for FiveM.</strong></p>
   <p>

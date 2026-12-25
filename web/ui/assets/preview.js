@@ -338,8 +338,8 @@ function dt() {
       ],
       hubTitle: "RUMBLE HUB",
       artwork: {
-        logo: "assets/rumble-emblem.svg",
-        settingsLogo: "assets/rumble-emblem.svg",
+        logo: "assets/rumble-studios-logo.png",
+        settingsLogo: "assets/rumble-studios-logo.png",
       },
       locale: {
         ...lt,

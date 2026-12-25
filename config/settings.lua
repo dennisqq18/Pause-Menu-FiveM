@@ -106,7 +106,7 @@ Config.Community = {
 
 Config.Menu = { 'resume', 'map', 'settings', 'achievements', 'hub', 'legal', 'exit' }
 Config.HubTitle = false 
-Config.Artwork = { logo = 'assets/rumble-emblem.svg', settingsLogo = 'assets/rumble-emblem.svg' }
+Config.Artwork = { logo = 'assets/rumble-studios-logo.png', settingsLogo = 'assets/rumble-studios-logo.png' }
 Config.MapTheme = { enabled = true, dayStartHour = 6, nightStartHour = 20, checkMs = 2000 }
 Config.Backdrop = { enabled = false } 
 Config.Bridge = { enabled = true, timeoutMs = 25000 }
