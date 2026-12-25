@@ -1,0 +1,239 @@
+/* Main-menu selection fills the clipped panel width. */
+.qm-list {
+  width: 845px;
+}
+
+.qm-indicator {
+  width: 845px;
+}
+
+.qm-item {
+  width: 845px;
+}
+
+.rumble-settings-search-host,
+.rumble-voice-react-host {
+  display: contents;
+}
+
+
+/* Community pages use the same solid surface as the Settings rows. */
+.community-card,
+.achievement-card {
+  background: #030c12d6 !important;
+  box-shadow: none !important;
+}
+
+.community-card:hover,
+.achievement-card:hover {
+  background: #030c12d6 !important;
+  box-shadow: none !important;
+  transform: none;
+}
+
+
+/* Keep the map control strip on its original surface and square edges. */
+.lg-hints {
+  background: #14202780 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Reduce the heavy depth effects on the first ESC menu. */
+.qm-panel,
+.qm-head {
+  filter: none !important;
+}
+
+.qm-head h1,
+.qm-item,
+.qm-item:not(.is-active):hover {
+  text-shadow: none !important;
+}
+
+.qm-indicator {
+  box-shadow: none !important;
+}
+
+/* Final visual alignment: community pages use the same surface as settings rows. */
+.community-screen {
+  background: #030c12d6 !important;
+  background-image: none !important;
+}
+
+.community-screen .community-content {
+  background: transparent !important;
+}
+
+.community-screen .community-card,
+.community-screen .achievement-card {
+  background: #030c12d6 !important;
+  border-left: 3px solid var(--accent, #d4af57) !important;
+  box-shadow: none !important;
+}
+
+.community-screen .community-card:hover,
+.community-screen .achievement-card:hover {
+  background: #030c12d6 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+/* Restore the original pause-menu hints instead of the later opaque polish layer. */
+.hints,
+.st .hints,
+.qm .hints {
+  background: var(--row-strong, rgba(35, 33, 31, 0.86)) !important;
+  color: var(--text, #f2f0e9) !important;
+  border: 0 !important;
+  border-radius: 3px !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  text-shadow: none !important;
+}
+
+.lg-hints {
+  position: absolute;
+  right: 46px;
+  bottom: 34px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  height: 38px;
+  padding: 0 12px;
+  color: #fff !important;
+  background: #14202780 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  text-shadow: none !important;
+}
+
+.lg-hints .hint {
+  color: #fff !important;
+  font-size: 16px;
+  gap: 7px;
+  white-space: nowrap;
+  text-shadow: none !important;
+}
+
+.lg-hints .hint + .hint:before {
+  margin: 0 14px;
+  color: #ffffff65 !important;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.lg-hints kbd {
+  min-width: 20px;
+  height: 22px;
+  padding: 2px 5px;
+  color: #111 !important;
+  background: #fff !important;
+  border: 0 !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+  font-size: 14px;
+  line-height: 18px;
+  box-sizing: border-box;
+  text-shadow: none !important;
+}
+
+.lg-hints kbd:has(.map-control-icon),
+.lg-hints kbd:has(.map-key-pair),
+.lg-hints kbd:has(.map-mouse-icon) {
+  background: transparent !important;
+  color: #fff !important;
+  padding: 0;
+}
+
+.lg-hints .map-mouse-icon {
+  width: 21px;
+  height: 25px;
+}
+
+/* Keyboard remapping controls now share the same palette as Display rows. */
+.st-keycat,
+.st-keyrow {
+  background: #030c12d6 !important;
+  color: var(--text, #f2f0e9) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.st-keycat:hover:not(.is-active),
+.st-keyrow:hover {
+  background: #101820 !important;
+  box-shadow: inset 4px 0 0 var(--accent-dim, #a98435) !important;
+  transform: none !important;
+}
+
+.st-keycat.is-active {
+  background: #fff !important;
+  color: #101315 !important;
+  box-shadow: inset 4px 0 0 var(--accent, #d4af57) !important;
+}
+
+.st-keyslot {
+  color: var(--text, #f2f0e9) !important;
+  background: #030c12d6 !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: none !important;
+}
+
+.st-keyslot:hover:not(:disabled) {
+  color: var(--text, #f2f0e9) !important;
+  background: #101820 !important;
+  border-color: var(--accent, #d4af57) !important;
+  box-shadow: inset 0 0 0 1px var(--accent, #d4af57) !important;
+  transform: none !important;
+}
+
+.st-keyslot.is-listening {
+  color: var(--on-accent, #15140e) !important;
+  background: var(--accent, #d4af57) !important;
+  border-color: var(--accent, #d4af57) !important;
+}
+
+.st-search {
+  height: 54px;
+  padding: 0 16px;
+  color: var(--muted, rgba(242, 240, 233, 0.55)) !important;
+  background: #02090e8c !important;
+  border: 1px solid var(--edge-soft, rgba(255, 255, 255, 0.16)) !important;
+  border-left: 3px solid var(--accent, #d4af57) !important;
+  box-shadow: none !important;
+}
+
+.st-search:focus-within {
+  border-color: var(--accent, #d4af57) !important;
+  box-shadow: inset 0 0 0 1px var(--accent, #d4af57) !important;
+}
+
+.st-search input {
+  color: var(--text, #f2f0e9) !important;
+  font: 600 18px/1 var(--font, Arial, sans-serif) !important;
+}
+
+.st-search input::placeholder {
+  color: rgba(255, 255, 255, 0.45) !important;
+}
+
+.st-search > svg,
+.st-search .st-search-icon {
+  color: var(--accent, #d4af57) !important;
+}
+
+/* Keep the game world and native HUD out of the custom ESC menu backdrop. */
+.qm {
+  background: #030c12 !important;
+  isolation: isolate;
+}
+
+.qm > .screen-tint {
+  background: linear-gradient(110deg, #001c2b55, #00132240) !important;
+}
+

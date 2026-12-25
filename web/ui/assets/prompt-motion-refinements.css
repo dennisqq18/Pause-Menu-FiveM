@@ -1,0 +1,290 @@
+/* Restore the original Rumble prompt surfaces and keep every prompt edge square. */
+.hints,
+.st .hints,
+.qm .hints {
+  background: var(--row-strong, rgba(35, 33, 31, 0.86)) !important;
+  color: var(--text, #f2f0e9) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  text-shadow: none !important;
+}
+
+.lg-hints {
+  background: #14202780 !important;
+  color: #fff !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  text-shadow: none !important;
+}
+
+.m3-controls {
+  background: #151b16a6 !important;
+  color: #f3f1eb !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  filter: drop-shadow(0 4px 9px rgba(0, 0, 0, 0.36)) !important;
+  text-shadow: none !important;
+}
+
+.m3-placement-hint {
+  background: #16181cf2 !important;
+  color: var(--text-dim, #b9bec2) !important;
+  border: 0 !important;
+  border-left: 3px solid var(--accent) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+.hints kbd,
+.lg-hints kbd,
+.m3-controls kbd,
+.m3-control kbd,
+.map-control-icon {
+  border-radius: 0 !important;
+}
+
+/* A single motion language for the full menu: staged arrival, settle and responsive controls. */
+.qm:not(.is-closing) .qm-panel {
+  animation: rumble-cinematic-panel-in 720ms cubic-bezier(0.16, 1, 0.3, 1) both !important;
+  transform-origin: left center;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+.qm:not(.is-closing) > .screen-tint {
+  animation: rumble-cinematic-tint-in 620ms ease-out both !important;
+}
+
+.qm:not(.is-closing) .qm-head {
+  animation: rumble-cinematic-head-in 620ms 100ms cubic-bezier(0.2, 0.9, 0.25, 1) both !important;
+  will-change: transform, opacity;
+}
+
+.qm:not(.is-closing) .qm-item {
+  animation: rumble-cinematic-item-in 520ms 140ms cubic-bezier(0.2, 0.9, 0.25, 1) both !important;
+  will-change: transform, opacity;
+  transition:
+    color 180ms ease,
+    transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    text-shadow 220ms ease !important;
+}
+
+.qm:not(.is-closing) .qm-item:nth-of-type(2) { animation-delay: 180ms !important; }
+.qm:not(.is-closing) .qm-item:nth-of-type(3) { animation-delay: 225ms !important; }
+.qm:not(.is-closing) .qm-item:nth-of-type(4) { animation-delay: 270ms !important; }
+.qm:not(.is-closing) .qm-item:nth-of-type(5) { animation-delay: 315ms !important; }
+.qm:not(.is-closing) .qm-item:nth-of-type(6) { animation-delay: 360ms !important; }
+.qm:not(.is-closing) .qm-item:nth-of-type(7) { animation-delay: 405ms !important; }
+
+.qm:not(.is-closing) .hints {
+  animation: rumble-cinematic-hints-in 440ms 360ms cubic-bezier(0.2, 0.8, 0.2, 1) both !important;
+}
+
+.qm.is-closing .qm-panel,
+.qm.is-closing .qm-edge {
+  animation: rumble-cinematic-panel-out 430ms cubic-bezier(0.65, 0, 0.84, 0) both !important;
+}
+
+.qm.is-closing > .screen-tint {
+  animation: rumble-cinematic-tint-out 360ms ease-in both !important;
+}
+
+.qm.is-closing .qm-head,
+.qm.is-closing .qm-item,
+.qm.is-closing .hints {
+  animation: rumble-cinematic-content-out 220ms ease-in both !important;
+}
+
+.qm-indicator {
+  transition:
+    transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 220ms ease,
+    opacity 220ms ease !important;
+}
+
+.st-row,
+.st-tab,
+.st-tabkey,
+.st-keycat,
+.st-keyrow,
+.st-control > button,
+.lg-row,
+.community-card,
+.achievement-card,
+.btn {
+  transition:
+    transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 220ms ease !important;
+}
+
+.st-row:hover,
+.lg-row:hover,
+.community-card:hover,
+.achievement-card:hover {
+  transform: translate3d(2px, -1px, 0);
+}
+
+.st-tab:hover,
+.st-tabkey:hover:not(:disabled),
+.st-keycat:hover:not(.is-active),
+.st-keyrow:hover,
+.st-control > button:hover:not(:disabled),
+.btn:hover {
+  transform: translate3d(0, -2px, 0);
+}
+
+.st-row:active,
+.lg-row:active,
+.community-card:active,
+.achievement-card:active,
+.st-tab:active,
+.st-tabkey:active:not(:disabled),
+.btn:active {
+  transform: translate3d(0, 0, 0) scale(0.995);
+}
+
+.st:where(:not(.is-closing)),
+.lg,
+.community-screen {
+  animation: rumble-view-settle-in 480ms cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+
+.st .st-row {
+  animation: rumble-row-settle-in 380ms cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+
+.st .st-row:nth-child(2) { animation-delay: 25ms; }
+.st .st-row:nth-child(3) { animation-delay: 50ms; }
+.st .st-row:nth-child(4) { animation-delay: 75ms; }
+.st .st-row:nth-child(5) { animation-delay: 100ms; }
+.st .st-row:nth-child(6) { animation-delay: 125ms; }
+.st .st-row:nth-child(7) { animation-delay: 150ms; }
+.st .st-row:nth-child(8) { animation-delay: 175ms; }
+
+.lg-row {
+  animation: rumble-row-settle-in 340ms cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+.lg-row:nth-child(2) { animation-delay: 20ms; }
+.lg-row:nth-child(3) { animation-delay: 40ms; }
+.lg-row:nth-child(4) { animation-delay: 60ms; }
+.lg-row:nth-child(5) { animation-delay: 80ms; }
+.lg-row:nth-child(6) { animation-delay: 100ms; }
+.lg-row:nth-child(7) { animation-delay: 120ms; }
+.lg-row:nth-child(8) { animation-delay: 140ms; }
+
+.community-card,
+.achievement-card {
+  animation: rumble-card-settle-in 440ms cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+
+.community-card:nth-child(2),
+.achievement-card:nth-child(2) { animation-delay: 45ms; }
+.community-card:nth-child(3),
+.achievement-card:nth-child(3) { animation-delay: 90ms; }
+.community-card:nth-child(4),
+.achievement-card:nth-child(4) { animation-delay: 135ms; }
+
+.btn:focus-visible,
+.qm-item:focus-visible,
+.st-row:focus-visible,
+.st-tab:focus-visible,
+.st-keyslot:focus-visible,
+.lg-row:focus-visible {
+  outline: 2px solid var(--accent, #d4af57);
+  outline-offset: 3px;
+}
+
+@keyframes rumble-cinematic-panel-in {
+  0% { opacity: 0; transform: translate3d(-106%, 8px, 0) scale(0.975); filter: brightness(0.82); }
+  58% { opacity: 1; transform: translate3d(1.2%, -1px, 0) scale(1.004); filter: brightness(1.06); }
+  76% { transform: translate3d(-0.45%, 0, 0) scale(0.999); filter: brightness(1.015); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: brightness(1); }
+}
+
+@keyframes rumble-cinematic-panel-out {
+  0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: brightness(1); }
+  100% { opacity: 0; transform: translate3d(-108%, 0, 0) scale(0.985); filter: brightness(0.9); }
+}
+
+@keyframes rumble-cinematic-tint-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rumble-cinematic-tint-out { from { opacity: 1; } to { opacity: 0; } }
+
+@keyframes rumble-cinematic-head-in {
+  0% { opacity: 0; transform: translate3d(-18px, -10px, 0) scale(0.975); filter: blur(3px); }
+  72% { opacity: 1; transform: translate3d(2px, 1px, 0) scale(1.005); filter: blur(0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
+}
+
+@keyframes rumble-cinematic-item-in {
+  0% { opacity: 0; transform: translate3d(-16px, 15px, 0) scale(0.975); filter: blur(2px); }
+  72% { opacity: 1; transform: translate3d(2px, -1px, 0) scale(1.008); filter: blur(0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
+}
+
+@keyframes rumble-cinematic-hints-in {
+  0% { opacity: 0; transform: translate3d(-8px, 8px, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes rumble-cinematic-content-out {
+  to { opacity: 0; transform: translate3d(-10px, 0, 0); }
+}
+
+@keyframes rumble-view-settle-in {
+  0% { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.99); }
+  72% { opacity: 1; transform: translate3d(0, -1px, 0) scale(1.002); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes rumble-row-settle-in {
+  0% { opacity: 0; transform: translate3d(0, 9px, 0) scale(0.99); }
+  75% { opacity: 1; transform: translate3d(0, -1px, 0) scale(1.002); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes rumble-card-settle-in {
+  0% { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.985); }
+  76% { opacity: 1; transform: translate3d(0, -1px, 0) scale(1.003); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qm:not(.is-closing) .qm-panel,
+  .qm:not(.is-closing) > .screen-tint,
+  .qm:not(.is-closing) .qm-head,
+  .qm:not(.is-closing) .qm-item,
+  .qm:not(.is-closing) .hints,
+  .qm.is-closing .qm-panel,
+  .qm.is-closing .qm-edge,
+  .qm.is-closing > .screen-tint,
+  .qm.is-closing .qm-head,
+  .qm.is-closing .qm-item,
+  .qm.is-closing .hints,
+  .st,
+  .st .st-row,
+  .lg,
+  .lg-row,
+  .community-screen,
+  .community-card,
+  .achievement-card {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Let the live GTA scene show through the custom pause menu. The HUD and radar remain hidden by client/ui/overlay.lua. */
+.qm {
+  background: transparent !important;
+}
+

@@ -1,0 +1,321 @@
+/* Settings tools: microphone diagnostics and live settings search. */
+.st-info.rumble-voice-active .st-emblem,
+.st-info.rumble-voice-active > .st-memory,
+.st-info.rumble-voice-active > p {
+  display: none !important;
+}
+
+.st-info.rumble-voice-active {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.rumble-voice-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  margin-top: 6px;
+  padding: 14px;
+  color: var(--text, #f2f0e9);
+  font-family: var(--font, Arial, sans-serif);
+  background: #02080bc2;
+  border: 1px solid var(--edge-soft, rgba(255,255,255,.16));
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.rumble-voice-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.rumble-voice-panel__head h3 {
+  margin: 4px 0 0;
+  color: var(--text, #f2f0e9);
+  font-family: var(--font, Arial, sans-serif);
+  font-size: 19px;
+  line-height: 1.1;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.rumble-voice-status {
+  max-width: 48%;
+  padding: 5px 8px;
+  color: var(--muted, rgba(242,240,233,.55));
+  background: var(--row, rgba(35,33,31,.74));
+  border: 1px solid var(--edge-soft, rgba(255,255,255,.16));
+  border-radius: 0;
+  font-size: 9px;
+  font-weight: 800;
+  text-align: center;
+  letter-spacing: .06em;
+}
+
+.rumble-voice-status[data-state="active"] {
+  color: #8ee4b5;
+  border-color: rgba(75,209,139,.36);
+  background: rgba(75,209,139,.08);
+}
+
+.rumble-voice-status[data-state="error"] {
+  color: #ff9b9b;
+  border-color: rgba(240,82,82,.35);
+  background: rgba(240,82,82,.08);
+}
+
+.rumble-voice-status[data-state="waiting"] {
+  color: var(--accent-light, #efcf85);
+  border-color: var(--accent-dim, #a98435);
+  background: var(--accent-soft, rgba(212,175,87,.18));
+}
+
+.rumble-voice-visual {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+  min-height: 112px;
+  padding: 14px 12px 10px;
+  overflow: hidden;
+  background: #02090e8c;
+  border: 1px solid var(--edge-soft, rgba(255,255,255,.16));
+  border-radius: 0;
+}
+
+.rumble-voice-bars {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 54px;
+}
+
+.rumble-voice-bars i {
+  display: block;
+  width: 5px;
+  height: calc(8px + var(--bar-level, .08) * 43px);
+  min-height: 8px;
+  background: var(--accent, #d4af57);
+  border-radius: 0;
+  transition: height 60ms linear;
+}
+
+.rumble-voice-visual__label {
+  color: var(--muted, rgba(242,240,233,.55));
+  text-align: center;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .2em;
+}
+
+.rumble-voice-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.rumble-voice-actions button {
+  min-height: 40px;
+  padding: 9px 10px;
+  border: 1px solid var(--edge-soft, rgba(255,255,255,.16));
+  border-radius: 0;
+  font-family: var(--font, Arial, sans-serif);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.rumble-voice-primary {
+  color: var(--on-accent, #15140e);
+  background: var(--accent, #d4af57);
+  border-color: var(--accent, #d4af57) !important;
+}
+
+.rumble-voice-primary:hover {
+  background: var(--accent-light, #efcf85);
+}
+
+.rumble-voice-stop {
+  color: #fff;
+  background: rgba(240,82,82,.12);
+  border-color: rgba(240,82,82,.35) !important;
+}
+
+.rumble-voice-secondary {
+  color: var(--text, #f2f0e9);
+  background: var(--row, rgba(35,33,31,.74));
+}
+
+.rumble-voice-secondary:hover,
+.rumble-voice-stop:hover {
+  border-color: var(--accent-dim, #a98435) !important;
+}
+
+.rumble-voice-help,
+.rumble-voice-error {
+  margin: 0 !important;
+  color: var(--muted, rgba(242,240,233,.55)) !important;
+  font-size: 11px !important;
+  line-height: 1.4 !important;
+  text-shadow: none !important;
+}
+
+.rumble-voice-error {
+  color: var(--accent-light, #efcf85) !important;
+}
+
+.rumble-settings-search {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 54px;
+  margin: 0 0 10px;
+  padding: 0 16px;
+  color: var(--muted, rgba(242,240,233,.55));
+  background: #02090e8c;
+  border: 1px solid var(--edge-soft, rgba(255,255,255,.16));
+  border-left: 3px solid var(--accent, #d4af57);
+  box-shadow: none;
+}
+
+.rumble-settings-search-icon {
+  display: block;
+  flex: 0 0 21px;
+  width: 21px;
+  height: 21px;
+  margin: 0;
+  color: var(--accent, #d4af57);
+  transform: translateY(-1px);
+  overflow: visible;
+}
+
+.rumble-settings-search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text, #f2f0e9);
+  font: 600 18px/1 var(--font, inherit);
+}
+
+.rumble-settings-search input::placeholder {
+  color: rgba(255,255,255,.45);
+}
+
+.rumble-settings-search:focus-within {
+  border-color: var(--accent, #d4af57);
+  outline: 1px solid var(--accent-soft, rgba(212,175,87,.18));
+  outline-offset: 0;
+}
+
+.rumble-settings-search-empty {
+  margin: 18px 6px;
+  padding: 18px;
+  color: var(--muted, rgba(242,240,233,.55));
+  background: #02080bc2;
+  border: 1px solid var(--edge-soft, rgba(255,255,255,.16));
+  font-size: 13px;
+  text-align: center;
+}
+
+@media (max-width: 1050px) {
+  .rumble-voice-panel { padding: 11px; gap: 10px; }
+  .rumble-voice-panel__head h3 { font-size: 17px; }
+  .rumble-voice-visual { min-height: 100px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rumble-voice-bars i,
+  .rumble-voice-actions button { transition: none !important; }
+}
+
+/* Contextual weapon-target preview: native-looking marks, no decorative crosshair arms. */
+.st-emblem.rumble-target-preview-active {
+  position: relative;
+}
+
+.st-emblem.rumble-target-preview-active::before,
+.st-emblem.rumble-target-preview-active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 8;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+}
+
+.st-emblem.rumble-target-preview-active::after {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f5f5f2;
+  border: 1px solid rgba(0, 0, 0, .8);
+  box-sizing: border-box;
+  opacity: 1;
+}
+
+.st-emblem.rumble-target-preview-active[data-rumble-target-style="complex"]::before {
+  width: 16px;
+  height: 16px;
+  border: 1px solid rgba(245, 245, 242, .88);
+  border-radius: 50%;
+  opacity: 1;
+}
+
+.st-emblem.rumble-target-preview-active[data-rumble-target-style="hybrid"]::before {
+  width: 12px;
+  height: 12px;
+  border: 1px dashed rgba(245, 245, 242, .9);
+  border-radius: 50%;
+  opacity: 1;
+}
+
+
+/* Microphone device selection */
+.rumble-voice-device {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  color: var(--muted, rgba(242,240,233,.55));
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.rumble-voice-device select {
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  padding: 7px 10px;
+  color: var(--text, #f2f0e9);
+  background: var(--row, rgba(35,33,31,.74));
+  border: 1px solid var(--edge-soft, rgba(255,255,255,.16));
+  border-radius: 0;
+  outline: 0;
+  font: 600 12px/1.2 var(--font, Arial, sans-serif);
+}
+
+.rumble-voice-device select:focus {
+  border-color: var(--accent, #d4af57);
+}
+
+.rumble-voice-device select:disabled {
+  opacity: .58;
+  cursor: wait;
+}

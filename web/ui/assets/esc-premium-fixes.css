@@ -1,0 +1,162 @@
+/* Final ESC and panel refinements. Loaded after every other theme layer. */
+
+/* The first ESC chooser stays transparent over the game world. */
+.qm {
+  background: transparent !important;
+  isolation: isolate;
+}
+
+.qm > .screen-tint {
+  background: linear-gradient(110deg, #001c2b55, #00132240) !important;
+  opacity: 1;
+}
+
+/* Match the subtle edge treatment used by Settings on all community pages. */
+.community-screen {
+  position: absolute;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.community-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  box-shadow: inset 0 0 24px #4dc4d955;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0 2px,
+    #00111b08 2px 3px
+  );
+}
+
+.community-screen > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Control hints remain square, including the map's bottom-right prompt. */
+.hints,
+.st .hints,
+.qm .hints,
+.lg-hints,
+.m3-controls,
+.m3-placement-hint {
+  border-radius: 0 !important;
+}
+
+/* Premium left-to-right entrance for the initial ESC menu. */
+.qm:not(.is-closing) .qm-panel {
+  animation: rumble-esc-panel-enter 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
+.qm:not(.is-closing) > .screen-tint {
+  animation: rumble-esc-tint-enter 460ms ease-out both;
+}
+
+.qm:not(.is-closing) .qm-head {
+  animation: rumble-esc-content-enter 520ms 90ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.qm:not(.is-closing) .qm-item {
+  animation: rumble-esc-item-enter 420ms 110ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.qm:not(.is-closing) .qm-item:nth-of-type(2) { animation-delay: 145ms; }
+.qm:not(.is-closing) .qm-item:nth-of-type(3) { animation-delay: 180ms; }
+.qm:not(.is-closing) .qm-item:nth-of-type(4) { animation-delay: 215ms; }
+.qm:not(.is-closing) .qm-item:nth-of-type(5) { animation-delay: 250ms; }
+.qm:not(.is-closing) .qm-item:nth-of-type(6) { animation-delay: 285ms; }
+
+/* On close, the panel leaves toward the left; React removes it after 450 ms. */
+.qm.is-closing {
+  pointer-events: none;
+}
+
+.qm.is-closing .qm-panel,
+.qm.is-closing .qm-edge {
+  animation: rumble-esc-panel-exit 420ms cubic-bezier(0.7, 0, 0.84, 0) both;
+  will-change: transform, opacity;
+}
+
+.qm.is-closing > .screen-tint {
+  animation: rumble-esc-tint-exit 360ms ease-in both;
+}
+
+@keyframes rumble-esc-panel-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(-105%, 0, 0);
+    filter: brightness(0.88);
+  }
+  72% {
+    opacity: 1;
+    transform: translate3d(1.4%, 0, 0);
+    filter: brightness(1.035);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: brightness(1);
+  }
+}
+
+@keyframes rumble-esc-panel-exit {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: brightness(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-108%, 0, 0);
+    filter: brightness(0.94);
+  }
+}
+
+@keyframes rumble-esc-tint-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes rumble-esc-tint-exit {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes rumble-esc-content-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(-22px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes rumble-esc-item-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(-18px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qm:not(.is-closing) .qm-panel,
+  .qm:not(.is-closing) > .screen-tint,
+  .qm:not(.is-closing) .qm-head,
+  .qm:not(.is-closing) .qm-item,
+  .qm.is-closing .qm-panel,
+  .qm.is-closing .qm-edge,
+  .qm.is-closing > .screen-tint {
+    animation-duration: 0.01ms !important;
+  }
+}

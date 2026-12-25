@@ -1,0 +1,470 @@
+:root {
+  --rumble-shadow-deep: 0 24px 70px rgba(0, 0, 0, 0.58), 0 6px 18px rgba(0, 0, 0, 0.38);
+  --rumble-shadow-card: 0 12px 30px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --rumble-shadow-hover: 0 16px 34px rgba(0, 0, 0, 0.46), 0 0 18px var(--accent-soft), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --rumble-edge: rgba(255, 255, 255, 0.13);
+}
+
+/* Shared interaction polish */
+button,
+.btn,
+.st-tab,
+.st-tabkey,
+.st-row,
+.st-keycat,
+.st-keyrow,
+.st-keyslot,
+.lg-row,
+.lg-check,
+.lg-cycle button,
+.community-card,
+.achievement-card {
+  transition:
+    color 180ms var(--ease-out),
+    background-color 180ms var(--ease-out),
+    border-color 180ms var(--ease-out),
+    box-shadow 220ms var(--ease-out),
+    transform 220ms var(--ease-out),
+    opacity 180ms var(--ease-out),
+    filter 220ms var(--ease-out);
+}
+
+button:not(:disabled):active,
+.btn:active,
+.st-tab:active,
+.st-keycat:active,
+.st-keyslot:active,
+.community-back:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+button:focus-visible,
+.st-row:focus-visible,
+.st-keycat:focus-visible,
+.st-keyslot:focus-visible {
+  outline: 2px solid var(--accent-light);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px var(--accent-soft), var(--rumble-shadow-card);
+}
+
+.btn,
+.community-back,
+.st-apply button {
+  box-shadow: 0 7px 18px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition:
+    transform 180ms var(--ease-out),
+    background-color 180ms var(--ease-out),
+    box-shadow 220ms var(--ease-out),
+    filter 180ms var(--ease-out);
+}
+
+.btn:hover,
+.community-back:hover,
+.st-apply button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.4), 0 0 16px var(--accent-soft), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  filter: brightness(1.06);
+}
+
+/* Main menu */
+.qm-panel {
+  filter: drop-shadow(18px 0 28px rgba(0, 0, 0, 0.46));
+  animation: rumble-panel-enter 460ms var(--ease-out) both;
+}
+
+.qm-head {
+  filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.26));
+}
+
+.qm-head h1 {
+  text-shadow: 0 5px 18px rgba(0, 0, 0, 0.45);
+}
+
+.qm-item {
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  will-change: transform;
+}
+
+.qm-item:not(.is-active):hover {
+  transform: translateX(9px);
+  text-shadow: 0 4px 14px rgba(0, 0, 0, 0.48);
+}
+
+.qm-indicator {
+  box-shadow: 0 8px 26px var(--accent-soft), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+/* Display/settings panels */
+.st-tabs {
+  animation: rumble-rise-in 380ms var(--ease-out) both;
+}
+
+.st-tab,
+.st-tabkey {
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.st-tab:hover:not(.is-active),
+.st-tabkey:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.34), 0 0 14px var(--accent-soft);
+}
+
+.st-tab.is-active {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.36), 0 0 18px var(--accent-soft), inset 0 1px 0 #fff;
+}
+
+.st-body {
+  animation: rumble-rise-in 440ms 50ms var(--ease-out) both;
+}
+
+.st-list,
+.st-keycats,
+.st-keylist {
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) rgba(0, 0, 0, 0.35);
+}
+
+.st-row {
+  position: relative;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.045), 0 5px 14px rgba(0, 0, 0, 0.16);
+  will-change: transform;
+}
+
+.st-row:hover:not(.is-disabled):not(.is-active) {
+  transform: translateX(4px);
+  background: #101820;
+  box-shadow: inset 4px 0 0 var(--accent-dim), 0 9px 22px rgba(0, 0, 0, 0.3);
+}
+
+.st-row.is-active {
+  box-shadow: inset 5px 0 0 var(--accent), 0 9px 24px rgba(0, 0, 0, 0.32), 0 0 16px var(--accent-soft);
+}
+
+.st-row.is-gta.is-active {
+  box-shadow: inset 5px 0 #fff, 0 9px 24px rgba(0, 0, 0, 0.32);
+}
+
+.st-control > button:hover:not(:disabled) {
+  color: var(--accent-light);
+  filter: drop-shadow(0 0 7px var(--accent-soft));
+}
+
+.st-info h2 {
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.72), 0 0 18px var(--accent-soft);
+}
+
+.st-emblem,
+.st-shot,
+.st-live-shot {
+  box-shadow: var(--rumble-shadow-deep), inset 0 0 0 1px var(--rumble-edge);
+}
+
+.st-shot img {
+  transition: transform 650ms var(--ease-out), filter 450ms var(--ease-out);
+}
+
+.st-shot:hover img {
+  transform: scale(1.035);
+  filter: saturate(1.08) contrast(1.04);
+}
+
+.st-live-badge {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.42);
+}
+
+.st-keycat,
+.st-keyrow {
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.045);
+}
+
+.st-keycat:hover:not(.is-active),
+.st-keyrow:hover {
+  transform: translateX(3px);
+  box-shadow: 0 9px 22px rgba(0, 0, 0, 0.34), inset 3px 0 0 var(--accent-dim);
+}
+
+.st-keyslot {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+.st-keyslot:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: inset 0 0 0 2px var(--accent), 0 7px 18px rgba(0, 0, 0, 0.3);
+}
+
+.st-search {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.13), 0 7px 18px rgba(0, 0, 0, 0.25);
+  transition: box-shadow 180ms var(--ease-out), background-color 180ms var(--ease-out);
+}
+
+.st-search:focus-within {
+  box-shadow: inset 0 0 0 2px var(--accent), 0 0 20px var(--accent-soft), 0 8px 20px rgba(0, 0, 0, 0.32);
+}
+
+.st-apply {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 4px 0 0 var(--accent), 0 14px 36px rgba(0, 0, 0, 0.48), 0 0 18px var(--accent-soft);
+}
+
+/* Map/legend panel */
+.lg {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.58), 0 0 24px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  animation: rumble-panel-enter 380ms var(--ease-out) both;
+}
+
+.lg-head {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 5px;
+}
+
+.lg-row {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035), 0 3px 9px rgba(0, 0, 0, 0.16);
+}
+
+.lg-row:hover {
+  transform: translateX(3px);
+  box-shadow: 0 7px 18px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.lg-row.is-active {
+  box-shadow: inset 3px 0 0 var(--accent), 0 7px 18px rgba(0, 0, 0, 0.34);
+}
+
+.lg-search:focus-within {
+  box-shadow: 0 0 0 2px var(--accent-soft), 0 6px 16px rgba(0, 0, 0, 0.28);
+}
+
+.lg-check.is-on {
+  box-shadow: 0 0 12px var(--accent-soft);
+}
+
+/* Community, dialogs and feedback */
+.community-screen {
+  background:
+    radial-gradient(70% 65% at 92% 8%, rgba(103, 230, 239, 0.1), transparent 68%),
+    radial-gradient(55% 60% at 4% 100%, rgba(212, 175, 87, 0.09), transparent 72%),
+    linear-gradient(135deg, #03121b, #07141c 52%, #03090f);
+  animation: rumble-fade-in 300ms ease-out both;
+}
+
+.community-screen header {
+  filter: drop-shadow(0 5px 14px rgba(0, 0, 0, 0.34));
+}
+
+.community-card,
+.achievement-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.025));
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.community-card:hover,
+.achievement-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.36), 0 0 18px rgba(103, 230, 239, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.dialog,
+.legal,
+.m3-dialog {
+  border-radius: 5px;
+  box-shadow: 0 34px 90px rgba(0, 0, 0, 0.7), 0 0 28px var(--accent-soft), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  animation: rumble-dialog-in 260ms var(--ease-out) both;
+}
+
+.dialog-backdrop,
+.m3-dialog-backdrop {
+  backdrop-filter: blur(5px);
+}
+
+.toast {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.48), inset 4px 0 0 var(--danger), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  animation: rumble-toast-in 260ms var(--ease-out) both;
+}
+
+/* Bottom-right prompts use an opaque charcoal surface. */
+.hints,
+.st .hints,
+.qm .hints,
+.lg-hints,
+.m3-controls {
+  background: #0c0c0c !important;
+  opacity: 1 !important;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 4px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.62), 0 2px 8px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: none !important;
+}
+
+.hints,
+.st .hints,
+.qm .hints,
+.lg-hints,
+.m3-controls {
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+.hints .hint,
+.lg-hints .hint,
+.m3-control b {
+  color: #fff;
+}
+
+.hints kbd,
+.lg-hints kbd,
+.m3-controls kbd {
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.lg-hints .hint + .hint:before,
+.hints .hint + .hint:before {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.m3-placement-hint {
+  background: #0c0c0c !important;
+  opacity: 1 !important;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Map labels, menu marks and small interactive elements */
+.m3-pin,
+.m3-options,
+.m3-selection {
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.m3-pin {
+  transition: transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out), background-color 180ms var(--ease-out);
+}
+
+.m3-pin:hover,
+.m3-pin.is-selected {
+  transform: translate(-50%, -50%) scale(1.08);
+  box-shadow: 0 0 18px var(--accent-soft), 0 8px 20px rgba(0, 0, 0, 0.42);
+}
+
+.m3-options button:hover {
+  background: #343941;
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+/* Entry and subtle ambient motion */
+@keyframes rumble-panel-enter {
+  from { opacity: 0; transform: translateX(-14px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes rumble-rise-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes rumble-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes rumble-dialog-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes rumble-toast-in {
+  from { opacity: 0; transform: translate(-50%, 10px) scale(0.98); }
+  to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* Keep the ESC brand wordmark consistent with the all-caps menu typography. */
+.qm-head small {
+  text-transform: uppercase;
+}
+
+
+/* Remove the extra decorative shadows added by the Rumble polish layer. */
+.qm-panel,
+.qm-head,
+.qm-indicator,
+.btn,
+.community-back,
+.st-apply button,
+.st-tab,
+.st-tabkey,
+.st-row,
+.st-emblem,
+.st-shot,
+.st-live-shot,
+.st-live-badge,
+.st-keycat,
+.st-keyrow,
+.st-keyslot,
+.st-search,
+.st-apply,
+.lg,
+.lg-row,
+.lg-search,
+.lg-check,
+.community-card,
+.achievement-card,
+.dialog,
+.legal,
+.m3-dialog,
+.toast,
+.hints,
+.st .hints,
+.qm .hints,
+.lg-hints,
+.m3-controls,
+.hints kbd,
+.lg-hints kbd,
+.m3-controls kbd,
+.m3-placement-hint,
+.m3-pin,
+.m3-options,
+.m3-selection {
+  box-shadow: none !important;
+}
+
+.qm-panel,
+.qm-head,
+.community-screen header,
+.st-control > button:hover:not(:disabled) {
+  filter: none !important;
+}
+
+/* Keep the existing active-row markers; they are selection borders, not depth. */
+.st-row.is-active {
+  box-shadow: inset 5px 0 0 var(--accent) !important;
+}
+
+.st-row.is-gta.is-active {
+  box-shadow: inset 5px 0 0 #fff !important;
+}
+
+.st-apply {
+  box-shadow: inset 4px 0 0 var(--accent) !important;
+}
+
+.lg-row.is-active {
+  box-shadow: inset 3px 0 0 var(--accent) !important;
+}
